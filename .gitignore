@@ -1,0 +1,7 @@
+﻿node_modules/
+*.log
+.env
+*.zip
+db/*.db
+db/*.db-journal
+db/*.db-wal
