@@ -1,0 +1,101 @@
+<%- include('layout', { title: 'Dashboard', currentPage: 'dashboard', body: '' }) %>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2"><i class="bi bi-speedometer2"></i> Dashboard</h1>
+  <a href="/customers/new" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Customer</a>
+</div>
+
+<!-- Overall Stats -->
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card invoiced">
+      <div class="card-body">
+        <h6 class="card-subtitle text-muted">Total Customers</h6>
+        <h3 class="card-title"><%= totals.total_customers %></h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card invoiced">
+      <div class="card-body">
+        <h6 class="card-subtitle text-muted">Total Invoiced</h6>
+        <h3 class="card-title text-primary">$<%= totals.grand_total_invoiced.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card paid">
+      <div class="card-body">
+        <h6 class="card-subtitle text-muted">Total Paid</h6>
+        <h3 class="card-title text-success">$<%= totals.grand_total_paid.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card balance">
+      <div class="card-body">
+        <h6 class="card-subtitle text-muted">Outstanding Balance</h6>
+        <h3 class="card-title text-danger">$<%= totals.grand_balance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Customers Table -->
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0"><i class="bi bi-people"></i> All Customers</h5>
+    <a href="/customers/new" class="btn btn-sm btn-primary"><i class="bi bi-plus"></i> Add Customer</a>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Companies</th>
+            <th>Invoices</th>
+            <th>Total Invoiced</th>
+            <th>Total Paid</th>
+            <th>Balance</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% customers.forEach(c => { %>
+          <tr>
+            <td><strong><%= c.customer_code %></strong></td>
+            <td><%= c.name %></td>
+            <td>
+              <span class="badge bg-info text-dark"><%= c.company_count %></span>
+            </td>
+            <td><%= c.invoice_count %></td>
+            <td class="text-primary fw-medium">$<%= parseFloat(c.total_invoiced).toLocaleString(undefined, {minimumFractionDigits: 2}) %></td>
+            <td class="text-success fw-medium">$<%= parseFloat(c.total_paid).toLocaleString(undefined, {minimumFractionDigits: 2}) %></td>
+            <td class="<%= parseFloat(c.balance) > 0 ? 'text-danger' : 'text-success' %> fw-bold">
+              $<%= parseFloat(c.balance).toLocaleString(undefined, {minimumFractionDigits: 2}) %>
+            </td>
+            <td>
+              <a href="/customers/<%= c.id %>" class="btn btn-sm btn-outline-primary" title="View Details">
+                <i class="bi bi-eye"></i>
+              </a>
+              <a href="/customers/<%= c.id %>/edit" class="btn btn-sm btn-outline-secondary" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <form action="/customers/<%= c.id %>?_method=DELETE" method="POST" class="d-inline" onsubmit="return confirm('Delete this customer and all related data?')">
+                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+          <% if (customers.length === 0) { %>
+          <tr>
+            <td colspan="8" class="text-center py-4 text-muted">No customers yet. <a href="/customers/new">Add your first customer</a></td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

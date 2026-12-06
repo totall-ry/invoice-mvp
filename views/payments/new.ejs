@@ -1,0 +1,63 @@
+<%- include('../layout', { title: 'Record Payment', currentPage: 'customers', body: '' }) %>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2"><i class="bi bi-cash-stack"></i> Record Payment</h1>
+  <a href="/customers/<%= customer.id %>" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Back to Customer</a>
+</div>
+
+<div class="card">
+  <div class="card-header bg-light">
+    <strong><%= customer.name %></strong> (<%= customer.customer_code %>)
+  </div>
+  <div class="card-body">
+    <form method="POST" action="/customers/<%= customer.id %>/payments" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Apply to Invoice (Optional)</label>
+        <select name="invoice_id" class="form-select">
+          <option value="">-- General Payment (Not linked to specific invoice) --</option>
+          <% invoices.forEach(inv => { %>
+            <option value="<%= inv.id %>">
+              <%= inv.invoice_number %> - $<%= parseFloat(inv.amount).toLocaleString(undefined, {minimumFractionDigits: 2}) %> 
+              (<span class="badge bg-<%= inv.status === 'paid' ? 'success' : inv.status === 'partial' ? 'warning text-dark' : 'secondary' %>"><%= inv.status %></span>)
+              - Balance: $<%= (parseFloat(inv.amount) - (inv.paid_amount || 0)).toLocaleString(undefined, {minimumFractionDigits: 2}) %>
+            </option>
+          <% }) %>
+        </select>
+        <div class="form-text">Leave blank for general payment. Select an invoice to auto-update its status.</div>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Date <span class="text-danger">*</span></label>
+        <input type="date" name="date" class="form-control <%= errors.date ? 'is-invalid' : '' %>" value="<%= payment.date || new Date().toISOString().split('T')[0] %>" required>
+        <% if (errors.date) { %><div class="invalid-feedback"><%= errors.date %></div><% } %>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Amount <span class="text-danger">*</span></label>
+        <input type="number" name="amount" step="0.01" min="0.01" class="form-control <%= errors.amount ? 'is-invalid' : '' %>" value="<%= payment.amount || '' %>" required>
+        <% if (errors.amount) { %><div class="invalid-feedback"><%= errors.amount %></div><% } %>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Payment Method</label>
+        <select name="method" class="form-select">
+          <option value="">-- Select --</option>
+          <option value="Bank Transfer" <%= payment.method === 'Bank Transfer' ? 'selected' : '' %>>Bank Transfer</option>
+          <option value="Cheque" <%= payment.method === 'Cheque' ? 'selected' : '' %>>Cheque</option>
+          <option value="Credit Card" <%= payment.method === 'Credit Card' ? 'selected' : '' %>>Credit Card</option>
+          <option value="Cash" <%= payment.method === 'Cash' ? 'selected' : '' %>>Cash</option>
+          <option value="Other" <%= payment.method === 'Other' ? 'selected' : '' %>>Other</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Reference / Transaction ID</label>
+        <input type="text" name="reference" class="form-control" value="<%= payment.reference || '' %>" placeholder="e.g., TXN-001, CHQ-123">
+      </div>
+      <div class="col-12">
+        <label class="form-label">Notes</label>
+        <textarea name="notes" class="form-control" rows="2"><%= payment.notes || '' %></textarea>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Record Payment</button>
+        <a href="/customers/<%= customer.id %>" class="btn btn-secondary ms-2">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

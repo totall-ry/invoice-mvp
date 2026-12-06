@@ -1,0 +1,267 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password_hash": "$2a$10$FM7m0ji.TrO1qm.mi/7DKe.t4TEjDSNSxKYROMOgM2g2O4AO2vr76",
+      "created_at": "2026-12-06T06:05:40.378Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": 1,
+      "customer_code": "001",
+      "name": "ABC Trading Ltd",
+      "email": "contact@abctrading.com",
+      "phone": "+852 1234 5678",
+      "address": "123 Nathan Road, Kowloon",
+      "notes": "",
+      "created_at": "2026-12-06T06:05:40.380Z",
+      "updated_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 2,
+      "customer_code": "002",
+      "name": "XYZ Manufacturing Co",
+      "email": "sales@xyzmfg.com",
+      "phone": "+852 2345 6789",
+      "address": "456 Castle Peak Road, NT",
+      "notes": "",
+      "created_at": "2026-12-06T06:05:40.380Z",
+      "updated_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 3,
+      "customer_code": "003",
+      "name": "PQR Retail Group",
+      "email": "info@pqrretail.com",
+      "phone": "+852 3456 7890",
+      "address": "789 Des Voeux Road, Central",
+      "notes": "",
+      "created_at": "2026-12-06T06:05:40.380Z",
+      "updated_at": "2026-12-06T06:05:40.380Z"
+    }
+  ],
+  "companies": [
+    {
+      "id": 1,
+      "customer_id": 1,
+      "name": "TechCorp Solutions",
+      "description": "IT services and consulting",
+      "points_program": "TechCorp Rewards - 5% cashback",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 2,
+      "customer_id": 1,
+      "name": "Global Logistics Ltd",
+      "description": "Shipping and freight forwarding",
+      "points_program": "Global Points - 1 point per $10",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 3,
+      "customer_id": 2,
+      "name": "SteelWorks Inc",
+      "description": "Raw materials supplier",
+      "points_program": "SteelWorks Loyalty - Volume discounts",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 4,
+      "customer_id": 3,
+      "name": "Fashion Forward Ltd",
+      "description": "Apparel supplier",
+      "points_program": "FF Points - 2x points on weekends",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 5,
+      "customer_id": 3,
+      "name": "Home Essentials Co",
+      "description": "Home goods distributor",
+      "points_program": "HE Rewards - Free shipping over $500",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    }
+  ],
+  "invoices": [
+    {
+      "id": 1,
+      "customer_id": 1,
+      "company_id": 1,
+      "invoice_number": "INV-2024-001",
+      "date": "2024-01-15",
+      "amount": 50000,
+      "description": "IT Consulting Services - Q1",
+      "status": "paid",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 2,
+      "customer_id": 1,
+      "company_id": 2,
+      "invoice_number": "INV-2024-002",
+      "date": "2024-02-20",
+      "amount": 75000,
+      "description": "Freight Services - Jan",
+      "status": "paid",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 3,
+      "customer_id": 1,
+      "company_id": 1,
+      "invoice_number": "INV-2024-003",
+      "date": "2024-03-10",
+      "amount": 30000,
+      "description": "Software Development",
+      "status": "pending",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 4,
+      "customer_id": 1,
+      "company_id": null,
+      "invoice_number": "INV-2024-004",
+      "date": "2024-03-25",
+      "amount": 45000,
+      "description": "Cloud Infrastructure Setup",
+      "status": "pending",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 5,
+      "customer_id": 2,
+      "company_id": 3,
+      "invoice_number": "INV-2024-005",
+      "date": "2024-01-10",
+      "amount": 120000,
+      "description": "Steel Materials - Batch 1",
+      "status": "paid",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 6,
+      "customer_id": 2,
+      "company_id": null,
+      "invoice_number": "INV-2024-006",
+      "date": "2024-02-15",
+      "amount": 80000,
+      "description": "Machinery Parts",
+      "status": "partial",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 7,
+      "customer_id": 2,
+      "company_id": 3,
+      "invoice_number": "INV-2024-007",
+      "date": "2024-03-05",
+      "amount": 95000,
+      "description": "Steel Materials - Batch 2",
+      "status": "pending",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 8,
+      "customer_id": 3,
+      "company_id": 4,
+      "invoice_number": "INV-2024-008",
+      "date": "2024-01-20",
+      "amount": 60000,
+      "description": "Spring Collection Order",
+      "status": "paid",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 9,
+      "customer_id": 3,
+      "company_id": 5,
+      "invoice_number": "INV-2024-009",
+      "date": "2024-02-28",
+      "amount": 40000,
+      "description": "Home Goods Restock",
+      "status": "paid",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 10,
+      "customer_id": 3,
+      "company_id": 4,
+      "invoice_number": "INV-2024-010",
+      "date": "2024-03-15",
+      "amount": 55000,
+      "description": "Summer Collection Pre-order",
+      "status": "pending",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": 1,
+      "customer_id": 1,
+      "invoice_id": 1,
+      "amount": 50000,
+      "date": "2024-01-20",
+      "method": "Bank Transfer",
+      "reference": "TXN-001",
+      "notes": "",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 2,
+      "customer_id": 1,
+      "invoice_id": 2,
+      "amount": 75000,
+      "date": "2024-02-25",
+      "method": "Bank Transfer",
+      "reference": "TXN-002",
+      "notes": "",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 3,
+      "customer_id": 2,
+      "invoice_id": 5,
+      "amount": 120000,
+      "date": "2024-01-15",
+      "method": "Cheque",
+      "reference": "CHQ-001",
+      "notes": "",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 4,
+      "customer_id": 2,
+      "invoice_id": 6,
+      "amount": 30000,
+      "date": "2024-02-20",
+      "method": "Bank Transfer",
+      "reference": "TXN-003",
+      "notes": "",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 5,
+      "customer_id": 3,
+      "invoice_id": 8,
+      "amount": 60000,
+      "date": "2024-01-25",
+      "method": "Credit Card",
+      "reference": "CC-001",
+      "notes": "",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    },
+    {
+      "id": 6,
+      "customer_id": 3,
+      "invoice_id": 9,
+      "amount": 40000,
+      "date": "2024-03-05",
+      "method": "Bank Transfer",
+      "reference": "TXN-004",
+      "notes": "",
+      "created_at": "2026-12-06T06:05:40.380Z"
+    }
+  ]
+}

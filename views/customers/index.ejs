@@ -1,0 +1,58 @@
+<%- include('../layout', { title: 'Customers', currentPage: 'customers', body: '' }) %>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2"><i class="bi bi-people"></i> Customers</h1>
+  <a href="/customers/new" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Customer</a>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Companies</th>
+            <th>Invoices</th>
+            <th>Total Invoiced</th>
+            <th>Total Paid</th>
+            <th>Balance</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% customers.forEach(c => { %>
+          <tr>
+            <td><strong><%= c.customer_code %></strong></td>
+            <td><%= c.name %></td>
+            <td><%= c.email || '-' %></td>
+            <td><%= c.phone || '-' %></td>
+            <td><span class="badge bg-info text-dark"><%= c.company_count %></span></td>
+            <td><%= c.invoice_count %></td>
+            <td class="text-primary fw-medium">$<%= parseFloat(c.total_invoiced).toLocaleString(undefined, {minimumFractionDigits: 2}) %></td>
+            <td class="text-success fw-medium">$<%= parseFloat(c.total_paid).toLocaleString(undefined, {minimumFractionDigits: 2}) %></td>
+            <td class="<%= parseFloat(c.balance) > 0 ? 'text-danger' : 'text-success' %> fw-bold">
+              $<%= parseFloat(c.balance).toLocaleString(undefined, {minimumFractionDigits: 2}) %>
+            </td>
+            <td>
+              <a href="/customers/<%= c.id %>" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+              <a href="/customers/<%= c.id %>/edit" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+              <form action="/customers/<%= c.id %>?_method=DELETE" method="POST" class="d-inline" onsubmit="return confirm('Delete this customer and all related data?')">
+                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+          <% if (customers.length === 0) { %>
+          <tr>
+            <td colspan="10" class="text-center py-4 text-muted">No customers yet. <a href="/customers/new">Add your first customer</a></td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

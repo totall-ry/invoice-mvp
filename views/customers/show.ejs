@@ -1,0 +1,248 @@
+<%- include('../layout', { title: customer.name, currentPage: 'customers', body: '' }) %>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <div>
+    <h1 class="h2"><%= customer.name %></h1>
+    <span class="badge bg-primary fs-6"><%= customer.customer_code %></span>
+  </div>
+  <div class="btn-group mt-2 mt-md-0">
+    <a href="/customers/<%= customer.id %>/edit" class="btn btn-outline-secondary"><i class="bi bi-pencil"></i> Edit</a>
+    <a href="/customers/<%= customer.id %>/invoices/new" class="btn btn-outline-primary"><i class="bi bi-file-earmark-plus"></i> New Invoice</a>
+    <a href="/customers/<%= customer.id %>/payments/new" class="btn btn-outline-success"><i class="bi bi-cash-stack"></i> Record Payment</a>
+  </div>
+</div>
+
+<!-- Customer Info & Summary Cards -->
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header bg-light"><strong>Contact Info</strong></div>
+      <div class="card-body">
+        <% if (customer.email) { %><p class="mb-1"><i class="bi bi-envelope text-muted"></i> <%= customer.email %></p><% } %>
+        <% if (customer.phone) { %><p class="mb-1"><i class="bi bi-telephone text-muted"></i> <%= customer.phone %></p><% } %>
+        <% if (customer.address) { %><p class="mb-0"><i class="bi bi-geo-alt text-muted"></i> <%= customer.address %></p><% } %>
+        <% if (customer.notes) { %><hr><p class="mb-0"><small><%= customer.notes %></small></p><% } %>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card invoiced">
+      <div class="card-body text-center">
+        <h6 class="text-muted">Total Invoiced</h6>
+        <h3 class="text-primary mb-0">$<%= totalInvoiced.toLocaleString(undefined, {minimumFractionDigits: 2}) %></h3>
+        <small class="text-muted"><%= invoices.length %> invoices</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card paid">
+      <div class="card-body text-center">
+        <h6 class="text-muted">Total Paid</h6>
+        <h3 class="text-success mb-0">$<%= totalPaid.toLocaleString(undefined, {minimumFractionDigits: 2}) %></h3>
+        <small class="text-muted"><%= payments.length %> payments</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card balance">
+      <div class="card-body text-center">
+        <h6 class="text-muted">Outstanding Balance</h6>
+        <h3 class="text-danger mb-0">$<%= balance.toLocaleString(undefined, {minimumFractionDigits: 2}) %></h3>
+        <small class="text-muted"><%= balance > 0 ? 'Amount due' : 'Fully paid' %></small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card">
+      <div class="card-body text-center" style="border-left-color: #6f42c1;">
+        <h6 class="text-muted">Partner Companies</h6>
+        <h3 class="text-purple mb-0"><%= companies.length %></h3>
+        <small class="text-muted">Companies tracked</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Partner Companies -->
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0"><i class="bi bi-building"></i> Partner Companies & Points Programs</h5>
+    <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addCompanyModal"><i class="bi bi-plus"></i> Add Company</button>
+  </div>
+  <div class="card-body">
+    <% if (companies.length === 0) { %>
+      <p class="text-muted text-center py-3">No partner companies recorded. Click "Add Company" to track companies this customer works with.</p>
+    <% } else { %>
+      <div class="row">
+        <% companies.forEach(comp => { %>
+        <div class="col-md-6 col-lg-4 mb-3">
+          <div class="card h-100 border-light">
+            <div class="card-body">
+              <h6 class="card-title mb-1"><%= comp.name %></h6>
+              <% if (comp.description) { %><p class="card-text text-muted small mb-2"><%= comp.description %></p><% } %>
+              <% if (comp.points_program) { %>
+                <span class="points-badge"><i class="bi bi-award"></i> <%= comp.points_program %></span>
+              <% } %>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+              <form action="/companies/<%= comp.id %>?_method=DELETE" method="POST" class="d-inline" onsubmit="return confirm('Delete this company?')">
+                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<!-- Invoices -->
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0"><i class="bi bi-file-earmark-text"></i> Invoices</h5>
+    <a href="/customers/<%= customer.id %>/invoices/new" class="btn btn-sm btn-primary"><i class="bi bi-plus"></i> New Invoice</a>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Company</th>
+            <th>Description</th>
+            <th class="text-end">Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% invoices.forEach(inv => { %>
+          <tr>
+            <td><strong><%= inv.invoice_number %></strong></td>
+            <td><%= new Date(inv.date).toLocaleDateString() %></td>
+            <td>
+              <% if (inv.company_name) { %>
+                <span class="company-badge"><%= inv.company_name %></span>
+              <% } else { %>
+                <span class="text-muted">-</span>
+              <% } %>
+            </td>
+            <td><%= inv.description || '-' %></td>
+            <td class="text-end fw-medium">$<%= parseFloat(inv.amount).toLocaleString(undefined, {minimumFractionDigits: 2}) %></td>
+            <td>
+              <span class="badge badge-status 
+                <% if (inv.status === 'paid') { %>bg-success
+                <% } else if (inv.status === 'partial') { %>bg-warning text-dark
+                <% } else { %>bg-secondary <% } %>">
+                <%= inv.status.charAt(0).toUpperCase() + inv.status.slice(1) %>
+              </span>
+            </td>
+            <td>
+              <form action="/invoices/<%= inv.id %>?_method=DELETE" method="POST" class="d-inline" onsubmit="return confirm('Delete this invoice?')">
+                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+          <% if (invoices.length === 0) { %>
+          <tr><td colspan="7" class="text-center py-4 text-muted">No invoices yet. <a href="/customers/<%= customer.id %>/invoices/new">Create first invoice</a></td></tr>
+          <% } %>
+        </tbody>
+        <tfoot class="table-light">
+          <tr>
+            <th colspan="4" class="text-end">Total:</th>
+            <th class="text-end text-primary fw-bold">$<%= totalInvoiced.toLocaleString(undefined, {minimumFractionDigits: 2}) %></th>
+            <th colspan="2"></th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Payments -->
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0"><i class="bi bi-cash-stack"></i> Payments Received</h5>
+    <a href="/customers/<%= customer.id %>/payments/new" class="btn btn-sm btn-success"><i class="bi bi-plus"></i> Record Payment</a>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Invoice</th>
+            <th>Method</th>
+            <th>Reference</th>
+            <th class="text-end">Amount</th>
+            <th>Notes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% payments.forEach(pay => { %>
+          <tr>
+            <td><%= new Date(pay.date).toLocaleDateString() %></td>
+            <td><%= pay.invoice_number || '<span class="text-muted">General</span>' %></td>
+            <td><%= pay.method || '-' %></td>
+            <td><%= pay.reference || '-' %></td>
+            <td class="text-end fw-medium text-success">$<%= parseFloat(pay.amount).toLocaleString(undefined, {minimumFractionDigits: 2}) %></td>
+            <td><%= pay.notes || '-' %></td>
+            <td>
+              <form action="/payments/<%= pay.id %>?_method=DELETE" method="POST" class="d-inline" onsubmit="return confirm('Delete this payment?')">
+                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+          <% if (payments.length === 0) { %>
+          <tr><td colspan="7" class="text-center py-4 text-muted">No payments recorded. <a href="/customers/<%= customer.id %>/payments/new">Record first payment</a></td></tr>
+          <% } %>
+        </tbody>
+        <tfoot class="table-light">
+          <tr>
+            <th colspan="4" class="text-end">Total Paid:</th>
+            <th class="text-end text-success fw-bold">$<%= totalPaid.toLocaleString(undefined, {minimumFractionDigits: 2}) %></th>
+            <th colspan="2"></th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Add Company Modal -->
+<div class="modal fade" id="addCompanyModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="POST" action="/customers/<%= customer.id %>/companies">
+        <div class="modal-header">
+          <h5 class="modal-title">Add Partner Company</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Company Name *</label>
+            <input type="text" name="name" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="2"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Points / Loyalty Program</label>
+            <input type="text" name="points_program" class="form-control" placeholder="e.g., 5% cashback, 1 point per $10, Volume discounts">
+            <div class="form-text">Track what points/rewards program this company offers</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Company</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

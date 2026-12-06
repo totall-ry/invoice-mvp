@@ -1,0 +1,56 @@
+<%- include('../layout', { title: 'New Invoice', currentPage: 'customers', body: '' }) %>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2"><i class="bi bi-file-earmark-plus"></i> New Invoice</h1>
+  <a href="/customers/<%= customer.id %>" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Back to Customer</a>
+</div>
+
+<div class="card">
+  <div class="card-header bg-light">
+    <strong><%= customer.name %></strong> (<%= customer.customer_code %>)
+  </div>
+  <div class="card-body">
+    <form method="POST" action="/customers/<%= customer.id %>/invoices" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Company</label>
+        <select name="company_id" class="form-select">
+          <option value="">-- Select Company (Optional) --</option>
+          <% companies.forEach(c => { %>
+            <option value="<%= c.id %>"><%= c.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Invoice Number <span class="text-danger">*</span></label>
+        <input type="text" name="invoice_number" class="form-control <%= errors.invoice_number ? 'is-invalid' : '' %>" value="<%= invoice.invoice_number || '' %>" required>
+        <% if (errors.invoice_number) { %><div class="invalid-feedback"><%= errors.invoice_number %></div><% } %>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Date <span class="text-danger">*</span></label>
+        <input type="date" name="date" class="form-control <%= errors.date ? 'is-invalid' : '' %>" value="<%= invoice.date || new Date().toISOString().split('T')[0] %>" required>
+        <% if (errors.date) { %><div class="invalid-feedback"><%= errors.date %></div><% } %>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Amount <span class="text-danger">*</span></label>
+        <input type="number" name="amount" step="0.01" min="0.01" class="form-control <%= errors.amount ? 'is-invalid' : '' %>" value="<%= invoice.amount || '' %>" required>
+        <% if (errors.amount) { %><div class="invalid-feedback"><%= errors.amount %></div><% } %>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+          <option value="pending" <%= invoice.status === 'pending' ? 'selected' : '' %>>Pending</option>
+          <option value="partial" <%= invoice.status === 'partial' ? 'selected' : '' %>>Partial</option>
+          <option value="paid" <%= invoice.status === 'paid' ? 'selected' : '' %>>Paid</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="3"><%= invoice.description || '' %></textarea>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Create Invoice</button>
+        <a href="/customers/<%= customer.id %>" class="btn btn-secondary ms-2">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

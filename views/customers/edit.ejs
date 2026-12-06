@@ -1,0 +1,43 @@
+<%- include('../layout', { title: 'Edit Customer', currentPage: 'customers', body: '' }) %>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2"><i class="bi bi-pencil"></i> Edit Customer: <%= customer.name %></h1>
+  <a href="/customers/<%= customer.id %>" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <form method="POST" action="/customers/<%= customer.id %>?_method=PUT" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Customer Code <span class="text-danger">*</span></label>
+        <input type="text" name="customer_code" class="form-control <%= errors.customer_code ? 'is-invalid' : '' %>" value="<%= customer.customer_code || '' %>" required>
+        <% if (errors.customer_code) { %><div class="invalid-feedback"><%= errors.customer_code %></div><% } %>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Name <span class="text-danger">*</span></label>
+        <input type="text" name="name" class="form-control <%= errors.name ? 'is-invalid' : '' %>" value="<%= customer.name || '' %>" required>
+        <% if (errors.name) { %><div class="invalid-feedback"><%= errors.name %></div><% } %>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" value="<%= customer.email || '' %>">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Phone</label>
+        <input type="text" name="phone" class="form-control" value="<%= customer.phone || '' %>">
+      </div>
+      <div class="col-12">
+        <label class="form-label">Address</label>
+        <textarea name="address" class="form-control" rows="2"><%= customer.address || '' %></textarea>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Notes</label>
+        <textarea name="notes" class="form-control" rows="3"><%= customer.notes || '' %></textarea>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Save Changes</button>
+        <a href="/customers/<%= customer.id %>" class="btn btn-secondary ms-2">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
